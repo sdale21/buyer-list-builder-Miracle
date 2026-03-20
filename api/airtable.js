@@ -5,10 +5,41 @@ export default async function handler(req, res) {
 
   const key = process.env.AIRTABLE_API_KEY;
   const base = process.env.AIRTABLE_BASE_ID;
-  if (!key || !base) return res.status(500).json({ error: 'Airtable not configured' });
-
-  const { type, recordId } = req.query;
+  
+  const { type } = req.query;
   const headers = { 'Authorization': `Bearer ${key}` };
+
+  // Debug endpoint - shows exactly what's happening
+  if (type === 'debug') {
+    const results = {};
+    results.key_prefix = key ? key.substring(0, 15) + '...' : 'MISSING';
+    results.base = base || 'MISSING';
+    
+    // Test 1: Try listing bases
+    try {
+      const r = await fetch('https://api.airtable.com/v0/meta/bases', { headers });
+      const d = await r.json();
+      results.bases = d.bases ? d.bases.map(b => ({ id: b.id, name: b.name })) : d;
+    } catch(e) { results.bases_error = e.message; }
+
+    // Test 2: Try the exact table URL
+    try {
+      const url = `https://api.airtable.com/v0/${base}/Deal%20Pipeline%20List?pageSize=1`;
+      const r = await fetch(url, { headers });
+      const d = await r.json();
+      results.deal_test = d.error ? d : { ok: true, count: d.records?.length };
+    } catch(e) { results.deal_test_error = e.message; }
+
+    // Test 3: Try Buyer Opportunities List
+    try {
+      const url = `https://api.airtable.com/v0/${base}/Buyer%20Opportunities%20List?pageSize=1`;
+      const r = await fetch(url, { headers });
+      const d = await r.json();
+      results.opp_test = d.error ? d : { ok: true, count: d.records?.length };
+    } catch(e) { results.opp_test_error = e.message; }
+
+    return res.status(200).json(results);
+  }
 
   async function fetchAll(table) {
     let all = [], offset = null;
@@ -16,7 +47,7 @@ export default async function handler(req, res) {
       const url = `https://api.airtable.com/v0/${base}/${encodeURIComponent(table)}?pageSize=100${offset ? '&offset=' + offset : ''}`;
       const r = await fetch(url, { headers });
       const d = await r.json();
-      if (d.error) throw new Error(`${table}: ${d.error.message || d.error}`);
+      if (d.error) throw new Error(JSON.stringify(d.error));
       (d.records || []).forEach(rec => all.push(rec));
       offset = d.offset;
     } while (offset);
@@ -28,30 +59,14 @@ export default async function handler(req, res) {
       const records = await fetchAll('Deal Pipeline List');
       return res.status(200).json({ records });
     }
-
     if (type === 'opps') {
-      const records = await fetchAll('Buyer Opportunity List');
+      const records = await fetchAll('Buyer Opportunities List');
       return res.status(200).json({ records });
     }
-
-    if (type === 'record' && recordId) {
-      // Try both tables
-      for (const table of ['Deal Pipeline List', 'Buyer Opportunity List']) {
-        try {
-          const r = await fetch(`https://api.airtable.com/v0/${base}/${encodeURIComponent(table)}/${recordId}`, { headers });
-          const d = await r.json();
-          if (d.id) return res.status(200).json({ ...d, _table: table });
-        } catch {}
-      }
-      return res.status(404).json({ error: 'Record not found' });
+    if (type === 'brands') {
+      const records = await fetchAll('Brand List');
+      return res.status(200).json({ records });
     }
-
-    if (type === 'tables') {
-      const r = await fetch(`https://api.airtable.com/v0/meta/bases/${base}/tables`, { headers });
-      const d = await r.json();
-      return res.status(200).json(d);
-    }
-
     return res.status(400).json({ error: 'Invalid type' });
   } catch(e) {
     return res.status(500).json({ error: e.message });
