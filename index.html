@@ -4,104 +4,77 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Buyer List Generator — Miracle Car Wash Advisors</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --blue:#1b6fc8;--blue2:#2980d9;--blue-light:#e6f1fb;
-  --ink:#0a0a0a;--ink2:#2a2a2a;--stone:#6b6b6b;--dust:#9b9b9b;
+  --blue:#1b6fc8;--blue-lt:#e6f1fb;
+  --ink:#0a0a0a;--stone:#6b6b6b;--dust:#9b9b9b;
   --fog:#e0e5ea;--cream:#f4f7fa;--paper:#f8fafc;
-  --green-bg:#eaf3de;--green-t:#27500a;
+  --gbg:#eaf3de;--gt:#27500a;
   --r:6px;--rl:10px;
 }
-body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.5;}
-
-/* NAV */
-.nav{background:#fff;border-bottom:2px solid var(--blue);height:60px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(27,111,200,0.07);}
-.status-pill{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--stone);background:var(--cream);border-radius:20px;padding:4px 10px;border:1px solid var(--fog);}
-.status-dot{width:6px;height:6px;border-radius:50%;background:var(--dust);flex-shrink:0;}
-.status-dot.live{background:#27b05e;animation:pulse 2s ease-in-out infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-
-/* LAYOUT */
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;}
+.nav{background:#fff;border-bottom:2px solid var(--blue);height:60px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(27,111,200,.07);}
+.status-pill{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--stone);background:var(--cream);border-radius:20px;padding:4px 12px;border:1px solid var(--fog);}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--dust);flex-shrink:0;transition:background .3s;}
+.sdot.live{background:#27b05e;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .wrap{max-width:960px;margin:0 auto;padding:2rem 1.5rem;}
-
-/* HERO CARD */
-.hero{background:#fff;border:1px solid var(--fog);border-radius:var(--rl);padding:2rem;margin-bottom:1.25rem;}
-.hero-title{font-size:22px;font-weight:300;color:var(--ink);letter-spacing:-0.3px;margin-bottom:4px;}
-.hero-sub{font-size:13px;color:var(--stone);margin-bottom:1.75rem;}
-
-/* TOGGLE */
-.type-toggle{display:flex;border:1.5px solid var(--blue);border-radius:var(--r);overflow:hidden;width:fit-content;margin-bottom:1.25rem;}
-.type-btn{padding:9px 32px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;transition:all .15s;letter-spacing:.3px;}
-.type-btn.on{background:var(--blue);color:#fff;}
-.type-btn:not(.on){background:#fff;color:var(--blue);}
-
-/* SELECT ROW */
-.select-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.sel-wrap{flex:1;min-width:280px;position:relative;}
-.sel-wrap select{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 36px 10px 14px;border-radius:var(--r);border:1.5px solid var(--fog);background:#fff;color:var(--ink);outline:none;appearance:none;cursor:pointer;transition:border-color .15s;}
-.sel-wrap select:focus{border-color:var(--blue);}
-.sel-wrap svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;}
-.btn-generate{background:var(--blue);color:#fff;border:none;padding:10px 24px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:opacity .15s;white-space:nowrap;flex-shrink:0;}
-.btn-generate:hover{opacity:.85;}
-.btn-generate:disabled{opacity:.4;cursor:not-allowed;}
-
-/* CONTEXT STRIP */
-.context-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--fog);}
-.ctx-chip{background:var(--cream);border:1px solid var(--fog);border-radius:var(--r);padding:7px 14px;}
-.ctx-chip-label{font-size:10px;color:var(--stone);text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px;}
-.ctx-chip-val{font-size:13px;font-weight:500;color:var(--ink);}
-
-/* RESULTS */
-.results-card{background:#fff;border:1px solid var(--fog);border-radius:var(--rl);margin-bottom:1.25rem;overflow:hidden;}
-.results-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--fog);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-.results-title{font-size:15px;font-weight:500;color:var(--ink);}
-.results-meta{font-size:12px;color:var(--stone);margin-top:2px;}
-.export-btns{display:flex;gap:8px;}
-.btn-export{background:#fff;color:var(--ink);border:1px solid var(--fog);padding:7px 14px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .12s;}
-.btn-export:hover{background:var(--cream);}
-
-/* SECTION */
-.section{padding:1rem 1.5rem 0;}
-.section-label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--stone);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
-.section-label span{font-family:'DM Mono',monospace;font-weight:400;font-size:10px;color:var(--dust);}
-
-/* TABLE */
-.tbl-head{display:grid;gap:10px;padding:6px 14px;font-size:10px;color:var(--dust);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
-.tbl-row{display:grid;gap:10px;padding:11px 14px;border-radius:var(--r);border:1px solid var(--fog);background:#fff;margin-bottom:4px;font-size:12px;transition:all .1s;cursor:default;}
-.tbl-row:hover{background:var(--cream);border-color:rgba(27,111,200,.3);}
-.tbl-row:last-child{margin-bottom:1rem;}
-.cell-name{min-width:0;}
-.cell-name .name{font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.cell-name .sub{font-size:11px;color:var(--stone);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;display:inline-block;white-space:nowrap;}
-.tag-buyer{background:var(--blue-light);color:#185fa5;}
-.tag-brand{background:var(--cream);color:var(--stone);border:1px solid var(--fog);}
-.tag-match{background:var(--green-bg);color:var(--green-t);}
-.score-wrap{display:flex;flex-direction:column;gap:3px;}
-.score-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);}
-.score-bar{height:4px;background:var(--fog);border-radius:2px;overflow:hidden;}
-.score-fill{height:100%;border-radius:2px;background:var(--blue);}
-.wlink{font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+.card{background:#fff;border:1px solid var(--fog);border-radius:var(--rl);padding:1.5rem;margin-bottom:1.25rem;}
+.card-title{font-size:20px;font-weight:300;letter-spacing:-.3px;margin-bottom:4px;}
+.card-sub{font-size:13px;color:var(--stone);margin-bottom:1.75rem;}
+.toggle{display:flex;border:1.5px solid var(--blue);border-radius:var(--r);overflow:hidden;width:fit-content;margin-bottom:1.25rem;}
+.tbtn{padding:9px 32px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;transition:all .15s;}
+.tbtn.on{background:var(--blue);color:#fff;}
+.tbtn:not(.on){background:#fff;color:var(--blue);}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.selwrap{flex:1;min-width:280px;position:relative;}
+.selwrap select{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 36px 10px 14px;border-radius:var(--r);border:1.5px solid var(--fog);background:#fff;color:var(--ink);outline:none;appearance:none;cursor:pointer;transition:border-color .15s;}
+.selwrap select:focus{border-color:var(--blue);}
+.selwrap svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;}
+.btn-blue{background:var(--blue);color:#fff;border:none;padding:10px 24px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:opacity .15s;white-space:nowrap;}
+.btn-blue:hover{opacity:.85;}
+.btn-blue:disabled{opacity:.4;cursor:not-allowed;}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--fog);padding:8px 14px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .12s;}
+.btn-ghost:hover{background:var(--cream);}
+.ctx{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--fog);}
+.chip{background:var(--cream);border:1px solid var(--fog);border-radius:var(--r);padding:8px 14px;}
+.chip-l{font-size:10px;color:var(--stone);text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px;}
+.chip-v{font-size:13px;font-weight:500;}
+.res-card{background:#fff;border:1px solid var(--fog);border-radius:var(--rl);margin-bottom:1.25rem;overflow:hidden;}
+.res-hd{padding:1.25rem 1.5rem;border-bottom:1px solid var(--fog);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.res-title{font-size:16px;font-weight:500;}
+.res-meta{font-size:12px;color:var(--stone);margin-top:2px;}
+.xbtns{display:flex;gap:8px;}
+.sec{padding:1.25rem 1.5rem 0;}
+.sec-label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--stone);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sec-ct{font-family:'DM Mono',monospace;font-weight:400;font-size:10px;color:var(--dust);}
+.thead{display:grid;gap:10px;padding:5px 14px;font-size:10px;color:var(--dust);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.trow{display:grid;gap:10px;padding:11px 14px;border-radius:var(--r);border:1px solid var(--fog);background:#fff;margin-bottom:4px;font-size:12px;transition:all .1s;}
+.trow:hover{background:var(--cream);border-color:rgba(27,111,200,.25);}
+.nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sub{font-size:11px;color:var(--stone);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tag{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;display:inline-block;white-space:nowrap;}
+.t-buyer{background:var(--blue-lt);color:#185fa5;}
+.t-brand{background:var(--cream);color:var(--stone);border:1px solid var(--fog);}
+.t-active{background:var(--gbg);color:var(--gt);}
+.sbar-bg{background:var(--fog);border-radius:2px;height:4px;overflow:hidden;margin-top:3px;}
+.sbar{height:100%;border-radius:2px;background:var(--blue);}
+.wlink{font-size:11px;color:var(--blue);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .wlink:hover{text-decoration:underline;}
 .nosite{font-size:11px;color:var(--dust);}
-.pin-link{color:#e03030;text-decoration:none;font-size:13px;margin-left:4px;opacity:.8;}
-.pin-link:hover{opacity:1;}
-.divider-row{height:1px;background:var(--fog);margin:0 1.5rem 1rem;}
-
-.spinner{width:14px;height:14px;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
+.pin{color:#e03030;text-decoration:none;font-size:13px;margin-left:3px;}
+.divrow{height:1px;background:var(--fog);margin:0 1.5rem 0;}
+.spinner{width:13px;height:13px;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
 .hidden{display:none!important;}
-.empty-state{padding:2.5rem;text-align:center;color:var(--dust);font-size:13px;}
-
-/* Debug */
-.debug{background:#111;color:#7ec8a4;font-family:'DM Mono',monospace;font-size:11px;padding:1rem;border-radius:var(--r);max-height:180px;overflow-y:auto;white-space:pre-wrap;margin:1rem 1.5rem;}
+.empty{padding:2rem 1.5rem;text-align:center;color:var(--dust);font-size:13px;}
+.debug{background:#111;color:#7ec8a4;font-family:'DM Mono',monospace;font-size:11px;padding:1rem;border-radius:var(--r);max-height:220px;overflow-y:auto;white-space:pre-wrap;margin:0 1.5rem 1.5rem;}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="nav">
   <div style="display:inline-block;position:relative;">
     <span style="position:absolute;left:0;top:2px;bottom:2px;width:7px;border-left:2px solid var(--blue);border-top:2px solid var(--blue);border-bottom:2px solid var(--blue);border-radius:2px 0 0 2px;"></span>
@@ -111,420 +84,349 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);m
       <div style="font-size:6px;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase;font-weight:600;text-align:center;margin-top:1px;">CAR WASH ADVISORS</div>
     </div>
   </div>
-  <div class="status-pill">
-    <span class="status-dot" id="statusDot"></span>
-    <span id="statusText">Connecting...</span>
-  </div>
+  <div class="status-pill"><span class="sdot" id="sdot"></span><span id="stxt">Connecting...</span></div>
 </nav>
 
-<!-- MAIN -->
 <div class="wrap">
-
-  <!-- STEP 1 + 2: SELECT -->
-  <div class="hero">
-    <div class="hero-title">Buyer List Generator</div>
-    <div class="hero-sub">Select a deal or opportunity to instantly generate a targeted buyer list from your database and active buyer criteria.</div>
-
-    <div class="type-toggle">
-      <button class="type-btn on" id="btnDeal" onclick="setType('deal')">Deal</button>
-      <button class="type-btn" id="btnOpp" onclick="setType('opp')">Opportunity</button>
+  <!-- SELECT -->
+  <div class="card">
+    <div class="card-title">Buyer List Generator</div>
+    <div class="card-sub">Select a Deal or Opportunity to generate a targeted buyer list from your active buyers and brand database.</div>
+    <div class="toggle">
+      <button class="tbtn on" id="bDeal" onclick="setType('deal')">Deal</button>
+      <button class="tbtn" id="bOpp" onclick="setType('opp')">Opportunity</button>
     </div>
-
-    <div class="select-row">
-      <div class="sel-wrap">
-        <select id="mainSel" onchange="onSelect()">
+    <div class="row">
+      <div class="selwrap">
+        <select id="sel" onchange="onSel()">
           <option value="">Loading...</option>
         </select>
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="var(--stone)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <button class="btn-generate hidden" id="genBtn" onclick="generate()">
+      <button class="btn-blue hidden" id="genBtn" onclick="generate()">
         Generate Buyer List
         <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-
-    <!-- Context strip (shows after selection) -->
-    <div id="ctxStrip" class="context-strip hidden"></div>
+    <div id="ctx" class="ctx hidden"></div>
   </div>
 
   <!-- RESULTS -->
-  <div id="resultsWrap" class="hidden">
-    <div class="results-card">
-      <div class="results-header">
+  <div id="resWrap" class="hidden">
+    <div class="res-card">
+      <div class="res-hd">
         <div>
-          <div class="results-title" id="resultsTitle">Buyer List</div>
-          <div class="results-meta" id="resultsMeta"></div>
+          <div class="res-title" id="resTitle">Buyer List</div>
+          <div class="res-meta" id="resMeta"></div>
         </div>
-        <div class="export-btns">
-          <button class="btn-export" onclick="exportCSV()">
+        <div class="xbtns">
+          <button class="btn-ghost" onclick="exportCSV()">
             <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 6l3 3 3-3M2 11h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Export Buyer List
           </button>
-          <button class="btn-export" onclick="exportRaw()">
+          <button class="btn-ghost" onclick="exportRaw()">
             <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 6h4M5 9h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             Export Raw Data
           </button>
         </div>
       </div>
 
-      <!-- Buyer Opportunities section -->
-      <div class="section" style="margin-top:1rem;">
-        <div class="section-label">Active Buyers <span id="boCount"></span></div>
-        <div class="tbl-head" style="grid-template-columns:2.5fr 1.2fr 1fr 0.8fr 0.7fr;">
-          <span>Buyer</span><span>Market Fit</span><span>Type Preference</span><span>Status</span><span>Fit</span>
-        </div>
+      <div class="sec" style="margin-top:1rem;">
+        <div class="sec-label">Active Buyers <span class="sec-ct" id="boCt"></span></div>
+        <div class="thead" style="grid-template-columns:2.5fr 1.2fr 1fr 0.9fr 0.6fr;"><span>Buyer</span><span>Target Markets</span><span>Type Preference</span><span>Status</span><span>Fit</span></div>
         <div id="boList"></div>
       </div>
 
-      <div class="divider-row"></div>
+      <div class="divrow" style="margin-top:1rem;"></div>
 
-      <!-- Brands section -->
-      <div class="section">
-        <div class="section-label">Brands in Market <span id="brandCount"></span></div>
-        <div class="tbl-head" style="grid-template-columns:2.5fr 0.8fr 1fr 1fr 0.7fr;">
-          <span>Brand</span><span>Properties</span><span>States</span><span>Website</span><span>Fit</span>
-        </div>
-        <div id="brandList"></div>
+      <div class="sec" style="padding-bottom:1.5rem;">
+        <div class="sec-label">Brands in Market <span class="sec-ct" id="brCt"></span></div>
+        <div class="thead" style="grid-template-columns:2.5fr 0.8fr 1.2fr 1fr 0.6fr;"><span>Brand</span><span>Properties</span><span>States</span><span>Website</span><span>Fit</span></div>
+        <div id="brList"></div>
       </div>
     </div>
   </div>
 
-  <!-- Debug (hidden until needed) -->
-  <div id="debugCard" class="hidden" style="background:#fff;border:1px solid var(--fog);border-radius:var(--rl);padding:1.25rem;margin-bottom:1.25rem;">
-    <div style="font-size:13px;font-weight:500;margin-bottom:8px;">⚠ Setup Info</div>
-    <div class="debug" id="debugLog"></div>
+  <!-- DEBUG -->
+  <div id="dbgCard" class="hidden">
+    <div class="card" style="margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:500;margin-bottom:.5rem;">⚠ Setup Debug — share this with your developer</div>
+      <div class="debug" id="dbgLog"></div>
+    </div>
   </div>
 </div>
 
 <script>
-// ── BRAND DATA (subset for matching) ──────────────────────────────────────────
-// Full 1354-brand dataset embedded
-const BRANDS_RAW = [];  // will be populated from /api - or we embed inline
-// MSA coord lookup for distance scoring
-const MSA = {"Dallas-Fort Worth-Arlington":[32.7767,-96.797],"Houston-The Woodlands-Sugar Land":[29.7604,-95.3698],"Phoenix-Mesa-Chandler":[33.4484,-112.074],"Chicago-Naperville-Elgin":[41.8781,-87.6298],"Altanta-Sandy Springs-Alpharetta":[33.749,-84.388],"Los Angeles-Long Beach-Anaheim":[34.0522,-118.2437],"Denver-Aurora-Lakewood":[39.7392,-104.9903],"Tampa-St. Petersburg-Clearwater":[27.9506,-82.4572],"Columbus":[39.9612,-82.9988],"Detroit-Warren-Dearborn":[42.3314,-83.0458],"Las Vegas-Henderson-Paradise":[36.1699,-115.1398],"Riverside-San Bernardino-Ontario":[33.9806,-117.3755],"Orlando-Kissimmee-Sanford":[28.5383,-81.3792],"San Antonio-New Braunfels":[29.4241,-98.4936],"Nashville-Davidson-Murfreesboro-Franklin":[36.1627,-86.7816],"Washington-Baltimore-Alexandria":[38.9072,-77.0369],"Charlotte-Concord-Gastonia":[35.2271,-80.8431],"St. Louis":[38.627,-90.1994],"Minneapolis-St. Paul-Bloomington":[44.9778,-93.265],"Cleveland-Elyria":[41.4993,-81.6944],"Kansas City":[39.0997,-94.5786],"Oklahoma City":[35.4676,-97.5164],"Pittsburgh":[40.4406,-79.9959],"Austin-Round Rock-Georgetown":[30.2672,-97.7431],"Virginia Beach-Norfolk-Newport News":[36.8529,-75.978],"Memphis":[35.1495,-90.049],"Boston-Cambridge-Newton":[42.3601,-71.0589],"Seattle-Tacoma-Bellevue":[47.6062,-122.3321],"Indianapolis-Carmel-Muncie":[39.7684,-86.1581],"San Francisco-Oakland-Berkeley":[37.7749,-122.4194],"San Diego-Chula Vista-Carlsbad":[32.7157,-117.1611],"Raleigh-Cary":[35.7796,-78.6382],"Salt Lake City":[40.7608,-111.891],"Sacramento-Roseville-Folsom":[38.5816,-121.4944],"Birmingham-Hoover":[33.5186,-86.8104],"Greenville-Anderson":[34.8526,-82.394],"Knoxville":[35.9606,-83.9207],"Jacksonville":[30.3322,-81.6557],"Omaha-Council Bluffs":[41.2565,-95.9345],"Louisville/Jefferson County":[38.2527,-85.7585],"Richmond":[37.5407,-77.436],"McAllen-Edinburg-Mission":[26.2034,-98.23],"Tulsa":[36.154,-95.9928],"Tucson":[32.2226,-110.9747],"Fresno":[36.7378,-119.7871],"New Orleans-Metairie":[29.9511,-90.0715],"Little Rock-North Little Rock-Conway":[34.7465,-92.2896],"Baton Rouge":[30.4515,-91.1871],"Columbia":[34.0007,-81.0348],"Milwaukee-Waukesha":[43.0389,-87.9065],"Portland-Vancouver-Hillsboro":[45.5051,-122.675],"Cincinnati":[39.1031,-84.512],"Baltimore-Columbia-Townson":[39.2904,-76.6122],"Philadelphia-Camden-Wilmington":[39.9526,-75.1652],"New York-Newark-Jersey City":[40.7128,-74.006],"Miami-Miami Beach-Kendall":[25.7617,-80.1918],"Fort Lauderdale-Pompano Beach-Sunrise":[26.1224,-80.1373],"West Palm Beach-Boca Raton-Boynton Beach":[26.7153,-80.0534],"Fayetteville-Springdale-Rogers":[36.0626,-94.1574],"Grand Rapids-Kentwood":[42.9634,-85.6681],"Dayton-Kettering":[39.7589,-84.1916],"Albuquerque":[35.0844,-106.6504],"Colorado Springs":[38.8339,-104.8214],"Wichita":[37.6872,-97.3301],"Durham-Chapel Hill":[35.994,-78.8986],"Greenville":[34.8526,-82.394],"North Port-Sarasota-Bradenton":[27.0442,-82.2407],"Cape Coral-Fort Myers":[26.5629,-81.9495]};
-
-// ── STATE ─────────────────────────────────────────────────────────────────────
-let mode = 'deal';
-let deals = [], buyerOpps = [];
-let selected = null, rawData = null;
-let generatedBuyers = [], generatedBrands = [];
-const logs = [];
-
-function log(msg) { logs.push(msg); console.log(msg); }
+let mode='deal', deals=[], opps=[], brands=[], selected=null;
+const logs=[];
+function log(m){logs.push(m);console.log(m);}
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
-async function init() {
-  try {
-    const [dr, br] = await Promise.all([
+async function init(){
+  try{
+    const [dr,br,or]=await Promise.all([
       fetch('/api/airtable?type=deals'),
-      fetch('/api/airtable?type=opps')
+      fetch('/api/airtable?type=opps'),
+      fetch('/api/airtable?type=brands'),
     ]);
-    const dd = await dr.json();
-    const bd = await br.json();
+    const dd=await dr.json(), bd=await br.json(), ord=await or.json();
 
-    if (dd.error) { log('Deals error: ' + dd.error); showDebug(); }
-    if (bd.error) { log('Buyer Opps error: ' + bd.error); showDebug(); }
-
-    deals = dd.records || [];
-    buyerOpps = bd.records || [];
-
-    log(`Deals loaded: ${deals.length}`);
-    log(`Buyer Opps loaded: ${buyerOpps.length}`);
-
-    if (deals.length > 0) {
-      log('Deal fields: ' + Object.keys(deals[0].fields).join(' | '));
-    }
-    if (buyerOpps.length > 0) {
-      log('Buyer Opp fields: ' + Object.keys(buyerOpps[0].fields).join(' | '));
+    if(dd.error){log('DEALS ERROR: '+dd.error);showDbg();}
+    else{
+      deals=dd.records||[];
+      log(`Deals: ${deals.length} records`);
+      if(deals.length>0) log('Deal fields: '+Object.keys(deals[0].fields).join(' | '));
     }
 
-    setStatus('live', `${deals.length} deals · ${buyerOpps.length} buyer opportunities`);
-    populateDrop();
-  } catch(e) {
-    log('Init error: ' + e.message);
-    setStatus('err', 'Connection failed');
-    showDebug();
+    if(bd.error){log('BUYER OPPS ERROR: '+bd.error);showDbg();}
+    else{
+      opps=bd.records||[];
+      log(`Buyer Opps: ${opps.length} records`);
+      if(opps.length>0) log('Buyer Opp fields: '+Object.keys(opps[0].fields).join(' | '));
+    }
+
+    if(ord.error){log('BRANDS ERROR: '+ord.error);}
+    else{
+      brands=ord.records||[];
+      log(`Brands: ${brands.length} records`);
+      if(brands.length>0) log('Brand fields: '+Object.keys(brands[0].fields).join(' | '));
+    }
+
+    setStatus('live',`${deals.length} deals · ${opps.length} buyer opportunities`);
+    fillDrop();
+  }catch(e){
+    log('Init error: '+e.message);
+    setStatus('err','Connection failed');
+    showDbg();
   }
 }
 
-// ── UI HELPERS ─────────────────────────────────────────────────────────────────
-function setStatus(state, msg) {
-  document.getElementById('statusText').textContent = msg;
-  const dot = document.getElementById('statusDot');
-  dot.className = 'status-dot' + (state === 'live' ? ' live' : '');
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function setStatus(s,m){
+  document.getElementById('stxt').textContent=m;
+  document.getElementById('sdot').className='sdot'+(s==='live'?' live':'');
 }
-
-function setType(t) {
-  mode = t;
-  document.getElementById('btnDeal').classList.toggle('on', t === 'deal');
-  document.getElementById('btnOpp').classList.toggle('on', t === 'opp');
-  populateDrop();
-  document.getElementById('genBtn').classList.add('hidden');
-  document.getElementById('ctxStrip').classList.add('hidden');
-  document.getElementById('resultsWrap').classList.add('hidden');
+function show(id){document.getElementById(id).classList.remove('hidden');}
+function hide(id){document.getElementById(id).classList.add('hidden');}
+function getName(f){
+  return f['Deal Name']||f['Name']||f['Property Name']||f['Opportunity Name']||
+         f['Company']||f['Buyer Name']||f['Title']||
+         Object.values(f).find(v=>typeof v==='string'&&v.length>1)||'Untitled';
 }
-
-function populateDrop() {
-  // Both deal and opp come from the same Deal Pipeline List table
-  // We differentiate by a field
-  const sel = document.getElementById('mainSel');
-  const records = deals; // We'll filter by type if there's a type field
-
-  if (records.length === 0) {
-    sel.innerHTML = '<option value="">No records found</option>';
-    return;
+function getField(f,...keys){
+  for(const k of keys){
+    if(f[k]!==undefined&&f[k]!==null&&f[k]!==''){
+      const v=f[k];
+      return Array.isArray(v)?v.join(', '):String(v);
+    }
   }
+  return '';
+}
 
-  // Filter by mode if there's a record type field
-  const filtered = records.filter(r => {
-    const fields = r.fields;
-    // If there's a "Type" or "Record Type" field, filter by it
-    const typeField = fields['Record Type'] || fields['Type'] || fields['Deal Type'] || '';
-    if (!typeField) return true; // show all if no type field
-    if (mode === 'deal') return String(typeField).toLowerCase().includes('deal');
-    if (mode === 'opp') return String(typeField).toLowerCase().includes('opp') || String(typeField).toLowerCase().includes('opportunity');
+// ── DROPDOWN ──────────────────────────────────────────────────────────────────
+function setType(t){
+  mode=t;
+  document.getElementById('bDeal').classList.toggle('on',t==='deal');
+  document.getElementById('bOpp').classList.toggle('on',t==='opp');
+  fillDrop();
+  hide('genBtn');hide('ctx');hide('resWrap');
+}
+
+function fillDrop(){
+  const records=deals; // both deal and opp come from Deal Pipeline List
+  const sel=document.getElementById('sel');
+  if(!records.length){sel.innerHTML='<option value="">No records found</option>';return;}
+
+  // Try to filter by type if there's a type-like field
+  const filtered=records.filter(r=>{
+    const f=r.fields;
+    const typeVal=String(f['Record Type']||f['Type']||f['Deal Type']||f['Category']||'').toLowerCase();
+    if(!typeVal) return true;
+    if(mode==='deal') return typeVal.includes('deal')||!typeVal.includes('opp');
+    if(mode==='opp') return typeVal.includes('opp')||typeVal.includes('opportunity');
     return true;
   });
 
-  const label = mode === 'deal' ? 'Deal' : 'Opportunity';
-  sel.innerHTML = `<option value="">Select a ${label}...</option>` +
-    (filtered.length > 0 ? filtered : records).map(r => {
-      const f = r.fields;
-      const name = f['Deal Name'] || f['Name'] || f['Property Name'] || f['Title'] ||
-                   Object.values(f).find(v => typeof v === 'string' && v.length > 2) || r.id;
-      return `<option value="${r.id}">${name}</option>`;
-    }).join('');
+  const list=filtered.length>0?filtered:records;
+  const label=mode==='deal'?'Deal':'Opportunity';
+  sel.innerHTML=`<option value="">Select a ${label}...</option>`+
+    list.map(r=>`<option value="${r.id}">${getName(r.fields)}</option>`).join('');
 }
 
-function onSelect() {
-  const id = document.getElementById('mainSel').value;
-  if (!id) {
-    document.getElementById('genBtn').classList.add('hidden');
-    document.getElementById('ctxStrip').classList.add('hidden');
-    document.getElementById('resultsWrap').classList.add('hidden');
-    return;
-  }
-  selected = deals.find(r => r.id === id);
-  rawData = selected;
-  document.getElementById('genBtn').classList.remove('hidden');
-  document.getElementById('resultsWrap').classList.add('hidden');
-  renderContext();
+function onSel(){
+  const id=document.getElementById('sel').value;
+  if(!id){hide('genBtn');hide('ctx');hide('resWrap');return;}
+  selected=deals.find(r=>r.id===id);
+  show('genBtn');hide('resWrap');
+  renderCtx();
 }
 
-function renderContext() {
-  if (!selected) return;
-  const f = selected.fields;
-  const strip = document.getElementById('ctxStrip');
+function renderCtx(){
+  if(!selected)return;
+  const f=selected.fields;
+  const items=[
+    {l:'Market', v:getField(f,'Market','MSA','Market (from Properties)','City','Location')},
+    {l:'State',  v:getField(f,'State','States','State (from Properties)')},
+    {l:'Type',   v:getField(f,'Car Wash Type','Wash Type','Property Type','Type')},
+    {l:'Stage',  v:getField(f,'Stage','Deal Stage','Status','Phase')},
+    {l:'Properties', v:getField(f,'Properties','# Properties','Property Count')},
+  ].filter(i=>i.v);
 
-  // Extract key metadata - try common field names
-  const market = f['Market'] || f['MSA'] || f['City'] || f['Location'] || f['Market (from Properties)'] || '—';
-  const state = f['State'] || f['States'] || '—';
-  const type = f['Car Wash Type'] || f['Wash Type'] || f['Property Type'] || f['Type'] || '—';
-  const props = f['Properties'] || f['# Properties'] || f['Property Count'] || '—';
-  const status = f['Stage'] || f['Status'] || f['Deal Stage'] || '—';
-
-  const chips = [
-    { label: 'Market', val: Array.isArray(market) ? market[0] : market },
-    { label: 'State', val: Array.isArray(state) ? state.join(', ') : state },
-    { label: 'Type', val: Array.isArray(type) ? type.join(', ') : type },
-    { label: 'Status', val: Array.isArray(status) ? status[0] : status },
-  ].filter(c => c.val && c.val !== '—');
-
-  strip.innerHTML = chips.map(c => `
-    <div class="ctx-chip">
-      <div class="ctx-chip-label">${c.label}</div>
-      <div class="ctx-chip-val">${c.val}</div>
-    </div>`).join('');
-  strip.classList.remove('hidden');
+  const el=document.getElementById('ctx');
+  el.innerHTML=items.map(i=>`<div class="chip"><div class="chip-l">${i.l}</div><div class="chip-v">${i.v}</div></div>`).join('');
+  show('ctx');
 }
 
 // ── GENERATE ──────────────────────────────────────────────────────────────────
-async function generate() {
-  if (!selected) return;
-  const btn = document.getElementById('genBtn');
-  btn.innerHTML = '<span class="spinner"></span> Generating...';
-  btn.disabled = true;
+async function generate(){
+  if(!selected)return;
+  const btn=document.getElementById('genBtn');
+  btn.innerHTML='<span class="spinner"></span> Generating...';
+  btn.disabled=true;
 
-  try {
-    const f = selected.fields;
+  const f=selected.fields;
+  const dealName=getName(f);
 
-    // 1. Extract market context from the deal
-    const dealMarket = f['Market'] || f['MSA'] || f['Market (from Properties)'] || '';
-    const dealState  = f['State'] || f['States'] || '';
-    const dealType   = f['Car Wash Type'] || f['Wash Type'] || f['Type'] || '';
-    const dealName   = f['Deal Name'] || f['Name'] || 'This Deal';
+  // Extract context
+  const mktRaw=getField(f,'Market','MSA','Market (from Properties)','City','Location');
+  const stateRaw=getField(f,'State','States','State (from Properties)');
+  const typeRaw=getField(f,'Car Wash Type','Wash Type','Property Type','Type');
 
-    const markets = Array.isArray(dealMarket) ? dealMarket : dealMarket.split(',').map(s=>s.trim()).filter(Boolean);
-    const states  = Array.isArray(dealState)  ? dealState  : dealState.split(',').map(s=>s.trim()).filter(Boolean);
-    const types   = Array.isArray(dealType)   ? dealType   : dealType.split(',').map(s=>s.trim()).filter(Boolean);
+  const markets=mktRaw.split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
+  const states=stateRaw.split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
+  const types=typeRaw.split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
 
-    log(`Deal market: ${markets.join(', ')}`);
-    log(`Deal state: ${states.join(', ')}`);
-    log(`Deal type: ${types.join(', ')}`);
+  log(`Generating for: ${dealName}`);
+  log(`Markets: ${markets.join(', ')||'(none detected)'}`);
+  log(`States: ${states.join(', ')||'(none detected)'}`);
+  log(`Types: ${types.join(', ')||'(none detected)'}`);
 
-    // 2. Match buyer opportunities
-    generatedBuyers = matchBuyerOpps(markets, states, types);
+  // Match buyer opportunities
+  const matchedOpps=opps.map(r=>{
+    const bf=r.fields;
+    const name=getName(bf);
+    const bMkt=getField(bf,'Market','Markets','Target Market','Target Markets','MSA');
+    const bState=getField(bf,'State','States','Target State','Target States');
+    const bType=getField(bf,'Car Wash Type','Wash Type','Type Preference','Property Type','Type');
+    const bStatus=getField(bf,'Status','Stage','Buyer Status','Active')||'Active';
+    const bWeb=getField(bf,'Website','URL','Web');
+    const bNotes=getField(bf,'Notes','Acquisition Criteria','Criteria','Comments');
 
-    // 3. Match brands from database
-    generatedBrands = matchBrands(markets, states, types);
+    let score=0;
+    markets.forEach(m=>{if(bMkt.toLowerCase().includes(m.toLowerCase())) score+=35;});
+    states.forEach(s=>{if(bState.toLowerCase().includes(s.toLowerCase())) score+=25;});
+    types.forEach(t=>{if(bType.toLowerCase().includes(t.toLowerCase())) score+=20;});
+    if(score===0&&markets.length===0&&states.length===0) score=40; // no context = show all
 
-    // 4. Render results
-    renderResults(dealName, markets, states, types);
+    return{name,bMkt,bState,bType,bStatus,bWeb,bNotes,score,fields:bf,id:r.id};
+  }).filter(b=>b.score>0).sort((a,b)=>b.score-a.score);
 
-  } catch(e) {
-    alert('Generation error: ' + e.message);
-    log('Generate error: ' + e.message);
-  }
+  // Match from Brand List table
+  const matchedBrands=brands.map(r=>{
+    const bf=r.fields;
+    const name=getName(bf);
+    const bMkt=getField(bf,'Market','Markets','MSA','Market (from Properties)');
+    const bState=getField(bf,'State','States','State Presence');
+    const bType=getField(bf,'Car Wash Type','Type','Wash Type');
+    const bWeb=getField(bf,'Website','URL','Site Website');
+    const bProps=getField(bf,'Properties','# Properties','Property Count','Count');
 
-  btn.innerHTML = 'Generate Buyer List <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  btn.disabled = false;
-}
+    let score=0;
+    markets.forEach(m=>{if(bMkt.toLowerCase().includes(m.toLowerCase())) score+=35;});
+    states.forEach(s=>{if(bState.toLowerCase().includes(s.toLowerCase())) score+=25;});
+    types.forEach(t=>{if(bType.toLowerCase().includes(t.toLowerCase())) score+=20;});
+    if(bProps) score+=Math.min(parseInt(bProps)||0, 20);
 
-function matchBuyerOpps(markets, states, types) {
-  return buyerOpps.map(r => {
-    const f = r.fields;
-    let score = 0;
+    return{name,bMkt,bState,bType,bWeb,bProps,score,fields:bf,id:r.id};
+  }).filter(b=>b.score>0).sort((a,b)=>b.score-a.score);
 
-    // Name
-    const name = f['Buyer Name'] || f['Name'] || f['Company'] || f['Buyer'] ||
-                 Object.values(f).find(v => typeof v === 'string') || r.id;
+  renderResults(dealName, matchedOpps, matchedBrands);
 
-    // Market match
-    const buyerMarkets = String(f['Market'] || f['Markets'] || f['Target Market'] || f['MSA'] || '');
-    const buyerStates  = String(f['State'] || f['States'] || f['Target States'] || '');
-    const buyerTypes   = String(f['Car Wash Type'] || f['Wash Type'] || f['Property Type'] || f['Type Preference'] || '');
-    const website      = f['Website'] || f['URL'] || '';
-    const status       = f['Status'] || f['Stage'] || f['Buyer Status'] || 'Active';
+  btn.innerHTML='Generate Buyer List <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.disabled=false;
 
-    markets.forEach(m => { if (buyerMarkets.toLowerCase().includes(m.toLowerCase())) score += 30; });
-    states.forEach(s  => { if (buyerStates.toLowerCase().includes(s.toLowerCase()))  score += 20; });
-    types.forEach(t   => { if (buyerTypes.toLowerCase().includes(t.toLowerCase()))   score += 15; });
-    if (score === 0 && (markets.length === 0 && states.length === 0)) score = 25; // show all if no deal context
-
-    return { id: r.id, name, buyerMarkets, buyerStates, buyerTypes, website, status, score, fields: f };
-  })
-  .filter(b => b.score > 0)
-  .sort((a,b) => b.score - a.score);
-}
-
-function matchBrands(markets, states, types) {
-  // We'll use window.BRANDS if available (from the buyer list builder)
-  // Otherwise return empty - brands are in the other app
-  if (typeof BRANDS !== 'undefined' && BRANDS.length > 0) {
-    return BRANDS.filter(b => {
-      if (markets.some(m => (b.m||[]).includes(m))) return true;
-      if (states.some(s => (b.s||[]).includes(s))) return true;
-      return false;
-    }).map(b => ({ ...b, score: scoreB(b, markets, states, types) }))
-      .filter(b => b.score > 0)
-      .sort((a,b) => b.score - a.score)
-      .slice(0, 50);
-  }
-  return [];
-}
-
-function scoreB(b, markets, states, types) {
-  let s = 0;
-  markets.forEach(m => { if ((b.m||[]).includes(m)) s += 30; });
-  states.forEach(st => { if ((b.s||[]).includes(st)) s += 20; });
-  types.forEach(t => { if ((b.t||[]).includes(t)) s += 15; });
-  s += Math.min((b.p||0) / 10, 15);
-  return s;
+  // Store for export
+  window._buyers=matchedOpps;
+  window._brands=matchedBrands;
+  window._dealName=dealName;
 }
 
 // ── RENDER ────────────────────────────────────────────────────────────────────
-function renderResults(name, markets, states, types) {
-  document.getElementById('resultsTitle').textContent = `Buyer List — ${name}`;
-  document.getElementById('resultsMeta').textContent =
-    `${generatedBuyers.length + generatedBrands.length} total · ${generatedBuyers.length} active buyers · ${generatedBrands.length} brands in market`;
-  document.getElementById('boCount').textContent = `(${generatedBuyers.length})`;
-  document.getElementById('brandCount').textContent = `(${generatedBrands.length})`;
+function renderResults(name, buyers, brnds){
+  document.getElementById('resTitle').textContent=`Buyer List — ${name}`;
+  document.getElementById('resMeta').textContent=
+    `${buyers.length+brnds.length} total targets · ${buyers.length} active buyers · ${brnds.length} brands in market`;
+  document.getElementById('boCt').textContent=`(${buyers.length})`;
+  document.getElementById('brCt').textContent=`(${brnds.length})`;
 
-  // Buyer opps
-  const boEl = document.getElementById('boList');
-  if (generatedBuyers.length === 0) {
-    boEl.innerHTML = '<div class="empty-state">No buyer opportunities matched this market yet.</div>';
+  // Buyers
+  const boEl=document.getElementById('boList');
+  if(!buyers.length){
+    boEl.innerHTML='<div class="empty">No active buyers matched this market. Check the debug panel to verify field mapping.</div>';
+    showDbg();
   } else {
-    boEl.innerHTML = generatedBuyers.slice(0,50).map(b => {
-      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name)}`;
-      const web = b.website ? `<a class="wlink" href="${b.website}" target="_blank" rel="noopener">${b.website.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}</a>` : '<span class="nosite">—</span>';
-      const fit = Math.min(b.score, 99);
-      return `<div class="tbl-row" style="grid-template-columns:2.5fr 1.2fr 1fr 0.8fr 0.7fr;">
-        <div class="cell-name">
-          <div class="name">${b.name} <a href="${mapsUrl}" target="_blank" class="pin-link" title="View on Maps">📍</a></div>
-          <div class="sub">${b.buyerStates||'—'}</div>
-        </div>
-        <div style="font-size:11px;color:var(--stone);">${b.buyerMarkets||'—'}</div>
-        <div><span class="tag tag-buyer">${b.buyerTypes||'Any'}</span></div>
-        <div><span class="tag tag-match">${typeof b.status==='string'?b.status:'Active'}</span></div>
-        <div class="score-wrap">
-          <div class="score-num">${fit}%</div>
-          <div class="score-bar"><div class="score-fill" style="width:${fit}%;"></div></div>
-        </div>
+    boEl.innerHTML=buyers.slice(0,60).map(b=>{
+      const fit=Math.min(b.score,99);
+      const mapsUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name)}`;
+      const web=b.bWeb?`<a class="wlink" href="${b.bWeb}" target="_blank">${b.bWeb.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}</a>`:'<span class="nosite">—</span>';
+      return`<div class="trow" style="grid-template-columns:2.5fr 1.2fr 1fr 0.9fr 0.6fr;">
+        <div><div class="nm">${b.name}<a class="pin" href="${mapsUrl}" target="_blank" title="Maps">📍</a></div><div class="sub">${b.bState||'—'}</div></div>
+        <div style="font-size:11px;color:var(--stone);">${b.bMkt||'—'}</div>
+        <div>${b.bType?`<span class="tag t-buyer">${b.bType}</span>`:'<span style="font-size:11px;color:var(--dust)">Any</span>'}</div>
+        <div><span class="tag t-active">${b.bStatus}</span></div>
+        <div><div style="font-family:DM Mono,monospace;font-size:11px;">${fit}%</div><div class="sbar-bg"><div class="sbar" style="width:${fit}%"></div></div></div>
       </div>`;
-    }).join('');
+    }).join('')+(buyers.length>60?`<div class="empty">+${buyers.length-60} more in export</div>`:'');
   }
 
   // Brands
-  const brEl = document.getElementById('brandList');
-  if (generatedBrands.length === 0) {
-    brEl.innerHTML = '<div class="empty-state" style="padding-bottom:1.5rem;">Brand matching requires the brand database. Add it in the next update.</div>';
+  const brEl=document.getElementById('brList');
+  if(!brnds.length){
+    brEl.innerHTML='<div class="empty" style="padding-bottom:1.5rem;">No brands matched this market from the Brand List.</div>';
   } else {
-    brEl.innerHTML = generatedBrands.slice(0,30).map(b => {
-      const web = b.w ? `<a class="wlink" href="${b.w}" target="_blank" rel="noopener">${b.w.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}</a>` : '<span class="nosite">—</span>';
-      const fit = Math.min(Math.round(b.score), 99);
-      return `<div class="tbl-row" style="grid-template-columns:2.5fr 0.8fr 1fr 1fr 0.7fr;">
-        <div class="cell-name">
-          <div class="name">${b.n} <span class="tag tag-brand" style="margin-left:4px;">${(b.t||[]).slice(0,1).join('')||'—'}</span></div>
-          <div class="sub">${(b.m||[]).slice(0,2).join(', ')}</div>
-        </div>
-        <div style="font-family:'DM Mono',monospace;font-size:12px;">${b.p||'—'}</div>
-        <div style="font-size:11px;color:var(--stone);">${(b.s||[]).slice(0,4).join(', ')}${(b.s||[]).length>4?'…':''}</div>
+    brEl.innerHTML=brnds.slice(0,40).map(b=>{
+      const fit=Math.min(b.score,99);
+      const web=b.bWeb?`<a class="wlink" href="${b.bWeb}" target="_blank">${b.bWeb.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}</a>`:'<span class="nosite">—</span>';
+      return`<div class="trow" style="grid-template-columns:2.5fr 0.8fr 1.2fr 1fr 0.6fr;">
+        <div><div class="nm">${b.name}</div><div class="sub">${b.bType||'—'}</div></div>
+        <div style="font-family:DM Mono,monospace;font-size:12px;">${b.bProps||'—'}</div>
+        <div style="font-size:11px;color:var(--stone);">${b.bState||'—'}</div>
         <div>${web}</div>
-        <div class="score-wrap">
-          <div class="score-num">${fit}%</div>
-          <div class="score-bar"><div class="score-fill" style="width:${fit}%;"></div></div>
-        </div>
+        <div><div style="font-family:DM Mono,monospace;font-size:11px;">${fit}%</div><div class="sbar-bg"><div class="sbar" style="width:${fit}%"></div></div></div>
       </div>`;
-    }).join('');
+    }).join('')+(brnds.length>40?`<div class="empty" style="padding-bottom:1.5rem;">+${brnds.length-40} more in export</div>`:'');
   }
 
-  document.getElementById('resultsWrap').classList.remove('hidden');
-  setTimeout(() => document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'}), 100);
+  show('resWrap');
+  setTimeout(()=>document.getElementById('resWrap').scrollIntoView({behavior:'smooth'}),100);
 }
 
 // ── EXPORT ────────────────────────────────────────────────────────────────────
-function exportCSV() {
-  const rows = [['Type','Name','Market','States','Type Preference','Status','Website','Fit Score']];
-  generatedBuyers.forEach(b => rows.push(['Active Buyer', b.name, b.buyerMarkets, b.buyerStates, b.buyerTypes, b.status, b.website, b.score]));
-  generatedBrands.forEach(b => rows.push(['Brand in Market', b.n, (b.m||[]).join(';'), (b.s||[]).join(';'), (b.t||[]).join(';'), 'Active', b.w||'', Math.round(b.score)]));
-  const name = (selected?.fields?.['Deal Name'] || selected?.fields?.['Name'] || 'export').replace(/[^a-z0-9]/gi,'_');
-  dl(rows, `MiracleAdvisors_BuyerList_${name}.csv`);
+function exportCSV(){
+  const buyers=window._buyers||[], brnds=window._brands||[];
+  const rows=[['Type','Name','Target Markets','Target States','Type Preference','Status','Website','Fit Score','Notes']];
+  buyers.forEach(b=>rows.push(['Active Buyer',b.name,b.bMkt,b.bState,b.bType,b.bStatus,b.bWeb,b.score,b.bNotes||'']));
+  brnds.forEach(b=>rows.push(['Brand in Market',b.name,b.bMkt,b.bState,b.bType,'Active',b.bWeb,b.score,'']));
+  dl(rows,`MiracleAdvisors_BuyerList_${(window._dealName||'export').replace(/[^a-z0-9]/gi,'_')}.csv`);
 }
 
-function exportRaw() {
-  if (!rawData) return;
-  const rows = [['Field','Value']];
-  Object.entries(rawData.fields).forEach(([k,v]) => {
-    rows.push([k, Array.isArray(v) ? v.join('; ') : String(v||'')]);
-  });
-  const name = (rawData.fields?.['Deal Name'] || rawData.fields?.['Name'] || 'raw').replace(/[^a-z0-9]/gi,'_');
-  dl(rows, `MiracleAdvisors_RawData_${name}.csv`);
+function exportRaw(){
+  if(!selected)return;
+  const rows=[['Field','Value']];
+  Object.entries(selected.fields).forEach(([k,v])=>rows.push([k,Array.isArray(v)?v.join('; '):String(v||'')]));
+  dl(rows,`MiracleAdvisors_Raw_${getName(selected.fields).replace(/[^a-z0-9]/gi,'_')}.csv`);
 }
 
-function dl(rows, fn) {
-  const csv = rows.map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = fn; a.click();
+function dl(rows,fn){
+  const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=fn;a.click();
 }
 
-function showDebug() {
-  document.getElementById('debugCard').classList.remove('hidden');
-  document.getElementById('debugLog').textContent = logs.join('\n');
+function showDbg(){
+  show('dbgCard');
+  document.getElementById('dbgLog').textContent=logs.join('\n');
 }
 
-// ── BOOT ──────────────────────────────────────────────────────────────────────
 init();
 </script>
 </body>
